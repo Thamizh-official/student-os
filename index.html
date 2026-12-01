@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentOS.ai - All-in-One Academic Workspace</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">S</div>
+          <span>StudentOS<span class="logo-accent">.ai</span></span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <button class="menu-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="menu-item" data-tab="planner">
+          <i data-lucide="calendar"></i>
+          <span>Study Planner</span>
+        </button>
+        <button class="menu-item" data-tab="tasks">
+          <i data-lucide="kanban"></i>
+          <span>Task Board</span>
+        </button>
+        <button class="menu-item" data-tab="flashcards">
+          <i data-lucide="book-open"></i>
+          <span>Flashcards & Quiz</span>
+        </button>
+        <button class="menu-item" data-tab="gpa">
+          <i data-lucide="trending-up"></i>
+          <span>GPA Tracker</span>
+        </button>
+        <button class="menu-item" data-tab="focus">
+          <i data-lucide="timer"></i>
+          <span>Focus Hub</span>
+        </button>
+        <button class="menu-item" data-tab="tutor">
+          <i data-lucide="message-square"></i>
+          <span>AI Tutor Chat</span>
+        </button>
+        <button class="menu-item" data-tab="notes">
+          <i data-lucide="edit-3"></i>
+          <span>Notes Canvas</span>
+        </button>
+        <button class="menu-item" data-tab="handwriting">
+          <i data-lucide="shield-check"></i>
+          <span>Verify Signature</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name">Tamil Student</span>
+            <span class="user-role">Power User</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <main class="main-content">
+      
+      <!-- Top header bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 id="page-title">Dashboard Overview</h1>
+        </div>
+        <div class="header-right">
+          <div class="date-widget">
+            <i data-lucide="calendar-days"></i>
+            <span id="current-date">July 2, 2026</span>
+          </div>
+          <div class="status-indicator online">
+            <span class="dot"></span>
+            <span>Local Sync Active</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-viewport">
+        
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-pane active">
+          <!-- Hero Section -->
+          <div class="hero-banner glass-panel">
+            <div class="hero-content">
+              <h2>Welcome back, Tamil! 👋</h2>
+              <p>Your academic day is looking productive. You have <span class="highlight" id="dash-pending-tasks-count">0</span> pending tasks and 1 study session scheduled for today.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" onclick="switchTab('planner')">
+                  <i data-lucide="calendar-plus"></i> Generate Study Plan
+                </button>
+                <button class="btn btn-secondary" onclick="switchTab('focus')">
+                  <i data-lucide="play"></i> Start Focus Session
+                </button>
+              </div>
+            </div>
+            <div class="hero-illustration">
+              <div class="glow-orb"></div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper purple">
+                <i data-lucide="check-square"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Tasks Completed</h3>
+                <p class="stat-value" id="stat-tasks">0 / 0</p>
+                <span class="stat-subtext">This week's progress</span>
+              </div>
+            </div>
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper cyan">
+                <i data-lucide="clock"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Focus Time</h3>
+                <p class="stat-value" id="stat-focus">0 hrs</p>
+                <span class="stat-subtext">Total time logged</span>
+              </div>
+            </div>
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper pink">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Current GPA</h3>
+                <p class="stat-value" id="stat-gpa">0.00</p>
+                <span class="stat-subtext">Cumulative average</span>
+              </div>
+            </div>
+            <div class="stat-card glass-panel">
+              <div class="stat-icon-wrapper gold">
+                <i data-lucide="flame"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Study Streak</h3>
+                <p class="stat-value" id="stat-streak">1 Day</p>
+                <span class="stat-subtext">Keep the flame alive!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two Column Content -->
+          <div class="dashboard-columns">
+            <!-- Left: Today's Tasks -->
+            <div class="column-panel glass-panel">
+              <div class="panel-header">
+                <h3><i data-lucide="list-todo"></i> Priority Tasks</h3>
+                <button class="text-link" onclick="switchTab('tasks')">Manage all</button>
+              </div>
+              <div class="panel-body">
+                <ul class="quick-task-list" id="quick-tasks-list">
+                  <li class="empty-state-msg">No tasks found. Add some in the Task Board!</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Right: Today's Schedule Overview -->
+            <div class="column-panel glass-panel">
+              <div class="panel-header">
+                <h3><i data-lucide="calendar-check"></i> Today's Schedule</h3>
+                <button class="text-link" onclick="switchTab('planner')">Full plan</button>
+              </div>
+              <div class="panel-body">
+                <div class="schedule-timeline" id="dash-schedule-timeline">
+                  <div class="empty-state-msg">No study plan generated yet. Go to the Planner!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1.1 AI TUTOR VIEW -->
+        <section id="tutor-view" class="view-pane">
+          <div class="tutor-layout glass-panel">
+            <div class="tutor-chat-header">
+              <div class="tutor-avatar">🤖</div>
+              <div class="tutor-details">
+                <h3>AI Academic Tutor</h3>
+                <span class="tutor-status">Online • Ready to explain concepts</span>
+              </div>
+            </div>
+            <div class="tutor-chat-messages" id="tutor-chat-box">
+              <div class="chat-message bot">
+                Hello Tamil! I am your AI Tutor. You can ask me questions about Science, Math, History, or ask me to explain any complex concept. What topic are we studying today?
+              </div>
+            </div>
+            <form id="tutor-chat-form" onsubmit="sendTutorMessage(event)" class="tutor-chat-input-row">
+              <input type="text" id="tutor-user-input" placeholder="Type your academic question here (e.g., Explain photosynthesis)..." required autocomplete="off">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="send"></i>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. STUDY PLANNER VIEW -->
+        <section id="planner-view" class="view-pane">
+          <div class="planner-layout">
+            <!-- Inputs Sidebar -->
+            <div class="planner-config glass-panel">
+              <h3><i data-lucide="sparkles"></i> AI Plan Generator</h3>
+              <p class="section-desc">Define your workload to get a customized, optimized study plan.</p>
+              
+              <form id="planner-form" onsubmit="generateStudyPlan(event)">
+                <div class="form-group">
+                  <label for="planner-board">Exam Board / Curriculum</label>
+                  <select id="planner-board" required>
+                    <option value="CBSE">CBSE (India)</option>
+                    <option value="IB">IB (International Baccalaureate)</option>
+                    <option value="ICSE">ICSE / ISC</option>
+                    <option value="Cambridge">Cambridge A-Levels / IGCSE</option>
+                    <option value="AP">AP (Advanced Placement)</option>
+                    <option value="College">College / University Level</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="planner-subjects">Subject Focus (Comma separated)</label>
+                  <input type="text" id="planner-subjects" placeholder="e.g., Mathematics, Physics, Chemistry" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="planner-hours">Hours / Day</label>
+                    <input type="number" id="planner-hours" min="1" max="12" value="4" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="planner-difficulty">Difficulty</label>
+                    <select id="planner-difficulty">
+                      <option value="Easy">Easy (Review)</option>
+                      <option value="Medium" selected>Medium (Standard)</option>
+                      <option value="Hard">Hard (Exam Prep)</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="planner-timeline">Timeframe</label>
+                  <select id="planner-timeline">
+                    <option value="weekly">Weekly Plan (Next 7 Days)</option>
+                    <option value="daily">Sprint (Today's Plan)</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i data-lucide="cpu"></i> Generate Plan
+                </button>
+              </form>
+            </div>
+            
+            <!-- Output Schedule -->
+            <div class="planner-results glass-panel">
+              <div class="panel-header">
+                <h3><i data-lucide="calendar-range"></i> Your Customized Schedule</h3>
+                <button class="btn btn-danger btn-sm" id="clear-schedule-btn" style="display:none;" onclick="clearStudyPlan()">
+                  <i data-lucide="trash-2"></i> Clear Plan
+                </button>
+              </div>
+              <div class="panel-body planner-output-container" id="planner-output">
+                <div class="planner-empty-state">
+                  <div class="huge-icon"><i data-lucide="sparkles"></i></div>
+                  <h4>No Active Study Plan</h4>
+                  <p>Enter your subjects and click "Generate Plan" to construct your personalized academic path using AI-structured models.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TASK BOARD VIEW -->
+        <section id="tasks-view" class="view-pane">
+          <div class="task-board-header glass-panel">
+            <div class="task-form-container">
+              <h3>Add New Task</h3>
+              <form id="task-form" onsubmit="addNewTask(event)" class="task-form-row">
+                <input type="text" id="task-title" placeholder="What needs to be done?" required class="flex-grow">
+                <select id="task-subject" required>
+                  <option value="" disabled selected>Subject</option>
+                  <option value="Math">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                  <option value="English">English</option>
+                  <option value="General">General/Other</option>
+                </select>
+                <select id="task-priority" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                </select>
+                <input type="date" id="task-date" required>
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="plus"></i> Add
+                </button>
+              </form>
+            </div>
+          </div>
+          
+          <!-- Kanban Grid -->
+          <div class="kanban-board">
+            <!-- Column 1 -->
+            <div class="kanban-col glass-panel" id="col-todo">
+              <div class="col-title-bar">
+                <span class="col-title">To Do</span>
+                <span class="count-badge" id="count-todo">0</span>
+              </div>
+              <div class="kanban-items" id="todo-items">
+                <!-- Tasks will load here -->
+              </div>
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="kanban-col glass-panel" id="col-progress">
+              <div class="col-title-bar">
+                <span class="col-title">In Progress</span>
+                <span class="count-badge" id="count-progress">0</span>
+              </div>
+              <div class="kanban-items" id="progress-items">
+                <!-- Tasks will load here -->
+              </div>
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="kanban-col glass-panel" id="col-done">
+              <div class="col-title-bar">
+                <span class="col-title">Completed</span>
+                <span class="count-badge" id="count-done">0</span>
+              </div>
+              <div class="kanban-items" id="done-items">
+                <!-- Tasks will load here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. FLASHCARDS & QUIZ VIEW -->
+        <section id="flashcards-view" class="view-pane">
+          <div class="flashcards-layout">
+            <!-- Left Pane: Decks List -->
+            <div class="decks-manager glass-panel">
+              <div class="panel-header">
+                <h3><i data-lucide="folder-heart"></i> Study Decks</h3>
+                <button class="btn btn-primary btn-sm" onclick="showNewDeckModal()">
+                  <i data-lucide="plus"></i> New Deck
+                </button>
+              </div>
+              <div class="deck-list" id="decks-container">
+                <!-- Study Decks populated here -->
+              </div>
+            </div>
+            
+            <!-- Right Pane: Active Study Session -->
+            <div class="study-session glass-panel" id="study-session-container">
+              <div class="session-empty-state">
+                <div class="huge-icon"><i data-lucide="book-open"></i></div>
+                <h4>Select a Deck to Study</h4>
+                <p>Choose a study deck from the left panel to begin flashcard review or interactive quiz modes.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Add Deck Modal -->
+          <div class="modal-overlay" id="deck-modal" style="display:none;">
+            <div class="modal glass-panel">
+              <h4>Create New Study Deck</h4>
+              <form id="deck-form" onsubmit="createDeck(event)">
+                <div class="form-group">
+                  <label for="deck-name">Deck Name</label>
+                  <input type="text" id="deck-name" placeholder="e.g., Biology: Cell Structure" required>
+                </div>
+                <div class="form-group">
+                  <label for="deck-desc">Description (Optional)</label>
+                  <textarea id="deck-desc" placeholder="Brief summary of what this deck contains"></textarea>
+                </div>
+                <div class="modal-buttons">
+                  <button type="button" class="btn btn-secondary" onclick="closeDeckModal()">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Add Card Modal -->
+          <div class="modal-overlay" id="card-modal" style="display:none;">
+            <div class="modal glass-panel">
+              <h4>Add Flashcard to Deck</h4>
+              <form id="card-form" onsubmit="addCardToDeck(event)">
+                <div class="form-group">
+                  <label for="card-front">Front Side (Question / Concept)</label>
+                  <input type="text" id="card-front" placeholder="e.g., What is the powerhouse of the cell?" required>
+                </div>
+                <div class="form-group">
+                  <label for="card-back">Back Side (Answer / Details)</label>
+                  <textarea id="card-back" placeholder="e.g., Mitochondria" required></textarea>
+                </div>
+                <div class="modal-buttons">
+                  <button type="button" class="btn btn-secondary" onclick="closeCardModal()">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Add Card</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. GPA TRACKER VIEW -->
+        <section id="gpa-view" class="view-pane">
+          <div class="gpa-layout">
+            <!-- Grade Entry Form -->
+            <div class="gpa-sidebar glass-panel">
+              <h3><i data-lucide="graduation-cap"></i> GPA Calculator</h3>
+              <p class="section-desc">Track your subjects, calculate weightages, and view cumulative progress.</p>
+              
+              <form id="gpa-form" onsubmit="addNewCourse(event)">
+                <div class="form-group">
+                  <label for="gpa-subject">Course Name / Subject</label>
+                  <input type="text" id="gpa-subject" placeholder="e.g., Advanced Calculus" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="gpa-grade">Grade</label>
+                    <select id="gpa-grade" required>
+                      <option value="A+">A+ (4.00)</option>
+                      <option value="A">A (4.00)</option>
+                      <option value="A-">A- (3.70)</option>
+                      <option value="B+">B+ (3.30)</option>
+                      <option value="B">B (3.00)</option>
+                      <option value="B-">B- (2.70)</option>
+                      <option value="C+">C+ (2.30)</option>
+                      <option value="C">C (2.00)</option>
+                      <option value="D">D (1.00)</option>
+                      <option value="F">F (0.00)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="gpa-credits">Credits / Weight</label>
+                    <input type="number" id="gpa-credits" min="1" max="6" value="3" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="gpa-semester">Semester / Term</label>
+                  <select id="gpa-semester">
+                    <option value="Sem 1">Semester 1</option>
+                    <option value="Sem 2">Semester 2</option>
+                    <option value="Sem 3">Semester 3</option>
+                    <option value="Sem 4">Semester 4</option>
+                  </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i data-lucide="plus-circle"></i> Add Course Grade
+                </button>
+              </form>
+            </div>
+            
+            <!-- Grades List and Analytics Graph -->
+            <div class="gpa-main glass-panel">
+              <div class="gpa-dashboard">
+                <div class="gpa-stats">
+                  <div class="gpa-stat-box">
+                    <span class="label">Cumulative GPA</span>
+                    <span class="value" id="cumulative-gpa-val">0.00</span>
+                  </div>
+                  <div class="gpa-stat-box">
+                    <span class="label">Total Credits</span>
+                    <span class="value" id="total-credits-val">0</span>
+                  </div>
+                  <div class="gpa-stat-box">
+                    <span class="label">Courses Tracked</span>
+                    <span class="value" id="total-courses-val">0</span>
+                  </div>
+                </div>
+                
+                <!-- Chart -->
+                <div class="chart-container">
+                  <canvas id="gpa-chart"></canvas>
+                </div>
+              </div>
+              
+              <!-- Grades Table -->
+              <div class="grades-list-container">
+                <h4>Tracked Course Grades</h4>
+                <div class="table-wrapper">
+                  <table class="grades-table">
+                    <thead>
+                      <tr>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Credits</th>
+                        <th>Grade</th>
+                        <th>GPA Points</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="grades-table-body">
+                      <!-- Table items loaded via JS -->
+                      <tr>
+                        <td colspan="6" class="text-center empty-state-msg">No grades entered yet. Add courses on the left panel!</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. FOCUS POMODORO HUB -->
+        <section id="focus-view" class="view-pane">
+          <div class="focus-layout">
+            <!-- Main Timer Widget -->
+            <div class="focus-timer-card glass-panel">
+              <div class="timer-mode-selectors">
+                <button class="timer-mode active" onclick="setTimerMode('work')">Focus</button>
+                <button class="timer-mode" onclick="setTimerMode('short')">Short Break</button>
+                <button class="timer-mode" onclick="setTimerMode('long')">Long Break</button>
+              </div>
+              
+              <div class="circular-timer">
+                <svg class="timer-svg" viewBox="0 0 200 200">
+                  <circle class="timer-bg-circle" cx="100" cy="100" r="90"></circle>
+                  <circle class="timer-progress-circle" cx="100" cy="100" r="90" id="progress-circle"></circle>
+                </svg>
+                <div class="timer-text" id="timer-display">25:00</div>
+              </div>
+              
+              <div class="timer-controls">
+                <button class="btn-circle" id="timer-play-pause" onclick="toggleTimer()">
+                  <i data-lucide="play" id="play-pause-icon"></i>
+                </button>
+                <button class="btn-circle btn-alt" onclick="resetTimer()">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Audio & Productivity Settings -->
+            <div class="focus-settings glass-panel">
+              <h3><i data-lucide="music"></i> Ambient Atmosphere</h3>
+              <p class="section-desc">Block out distraction with synthesized white noise and background sounds.</p>
+              
+              <div class="audio-controls">
+                <div class="audio-track" id="track-rain">
+                  <div class="track-info">
+                    <i data-lucide="cloud-rain"></i>
+                    <span>Heavy Rain</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm" onclick="toggleAmbientSound('rain')">Play</button>
+                </div>
+                <div class="audio-track" id="track-waves">
+                  <div class="track-info">
+                    <i data-lucide="waves"></i>
+                    <span>Ocean Waves</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm" onclick="toggleAmbientSound('waves')">Play</button>
+                </div>
+                <div class="audio-track" id="track-white">
+                  <div class="track-info">
+                    <i data-lucide="radio"></i>
+                    <span>Deep White Noise</span>
+                  </div>
+                  <button class="btn btn-outline btn-sm" onclick="toggleAmbientSound('white')">Play</button>
+                </div>
+              </div>
+
+              <div class="focus-stats-mini">
+                <h4>Focus Log</h4>
+                <ul class="focus-log-list" id="focus-log">
+                  <li class="empty-state-msg">No focus sessions logged today. Let's get to work!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. NOTES CANVAS VIEW -->
+        <section id="notes-view" class="view-pane">
+          <div class="notes-layout">
+            <!-- Sidebar: Notes List -->
+            <div class="notes-sidebar glass-panel">
+              <div class="panel-header">
+                <h3><i data-lucide="notebook"></i> My Notes</h3>
+                <button class="btn btn-primary btn-sm" onclick="createNewNote()">
+                  <i data-lucide="plus"></i> New Note
+                </button>
+              </div>
+              <div class="notes-list" id="notes-list-container">
+                <!-- Dynamic notes loaded here -->
+              </div>
+            </div>
+            
+            <!-- Editor / Canvas Space -->
+            <div class="notes-workspace glass-panel">
+              <!-- Note Meta Controls -->
+              <div class="note-editor-header" style="display:none;" id="editor-header">
+                <input type="text" id="note-title-input" placeholder="Untitled Note" oninput="saveCurrentNote()">
+                <div class="workspace-tabs">
+                  <button class="w-tab active" id="tab-text" onclick="toggleNoteMode('text')"><i data-lucide="align-left"></i> Rich Text</button>
+                  <button class="w-tab" id="tab-sketch" onclick="toggleNoteMode('sketch')"><i data-lucide="palette"></i> Sketchpad</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteCurrentNote()"><i data-lucide="trash"></i> Delete</button>
+                </div>
+              </div>
+              
+              <!-- Content Viewport -->
+              <div class="note-editor-body" id="editor-body">
+                <div class="notes-empty-state" id="notes-empty-view">
+                  <div class="huge-icon"><i data-lucide="edit-3"></i></div>
+                  <h4>Notes and Sketch Workspace</h4>
+                  <p>Select an existing note from the sidebar or click "New Note" to open the drafting area and canvas sketchpad.</p>
+                </div>
+                
+                <!-- Text Editor -->
+                <div class="text-editor-container" id="text-editor" style="display:none;">
+                  <div class="editor-formatting-bar">
+                    <button onclick="formatText('bold')"><b>B</b></button>
+                    <button onclick="formatText('italic')"><i>I</i></button>
+                    <button onclick="formatText('underline')"><u>U</u></button>
+                    <button onclick="formatText('insertUnorderedList')">• List</button>
+                  </div>
+                  <div class="rich-textarea" id="note-content-editor" contenteditable="true" oninput="saveCurrentNote()" placeholder="Write something amazing..."></div>
+                </div>
+                
+                <!-- Drawing Canvas -->
+                <div class="canvas-editor-container" id="canvas-editor" style="display:none;">
+                  <div class="canvas-toolbar">
+                    <div class="tool-group">
+                      <label>Color:</label>
+                      <input type="color" id="canvas-color" value="#8b5cf6">
+                    </div>
+                    <div class="tool-group">
+                      <label>Size:</label>
+                      <input type="range" id="canvas-size" min="1" max="20" value="5">
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="clearCanvas()"><i data-lucide="eraser"></i> Clear Canvas</button>
+                  </div>
+                  <div class="canvas-wrapper">
+                    <canvas id="sketchpad"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. HANDWRITING VERIFICATION VIEW -->
+        <section id="handwriting-view" class="view-pane">
+          <div class="notes-layout" style="height: 100%;">
+            <!-- Left Panel: Verify/Register/Logs Form -->
+            <div class="notes-sidebar glass-panel" style="width: 380px; min-width: 380px; flex-shrink: 0; padding: 20px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; background: rgba(17, 24, 39, 0.4);">
+              <div style="display: flex; gap: 8px; justify-content: center; width: 100%; margin-bottom: 5px;">
+                <button class="btn btn-primary btn-sm" id="hw-btn-verify" onclick="switchHwMode('verify')" style="flex: 1;">Verify</button>
+                <button class="btn btn-secondary btn-sm" id="hw-btn-register" onclick="switchHwMode('register')" style="flex: 1;">Register</button>
+                <button class="btn btn-secondary btn-sm" id="hw-btn-logs" onclick="switchHwMode('logs')" style="flex: 1;">Logs</button>
+              </div>
+
+              <!-- VERIFY WORKSPACE -->
+              <div id="hw-panel-verify" style="display: flex; flex-direction: column; gap: 15px; width: 100%;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <label class="form-label" style="font-weight: 600;">Select User Profile:</label>
+                  <select class="form-select" id="hw-user-select" onchange="onHwUserSelectChange()" style="width: 100%; background: #1f2937; border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px; color: var(--text-primary); outline: none;">
+                    <option value="" disabled selected>Loading registered users...</option>
+                  </select>
+                </div>
+
+                <div id="hw-user-ref-box" style="display: none; flex-direction: column; gap: 6px;">
+                  <label class="form-label" style="font-weight: 600;">Reference Profile Signature:</label>
+                  <div style="background: white; border-radius: 8px; padding: 8px; display: flex; align-items: center; justify-content: center; height: 110px; border: 1px solid var(--glass-border); overflow: hidden;">
+                    <img id="hw-user-ref-img" src="" style="max-width: 100%; max-height: 100%; object-fit: contain;" />
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <label class="form-label" style="font-weight: 600;">Upload Query Signature:</label>
+                  <div id="hw-query-box" style="border: 2px dashed var(--glass-border-hover); border-radius: 8px; padding: 20px 10px; text-align: center; background: rgba(255,255,255,0.01); cursor: pointer; position: relative;" onclick="document.getElementById('hw-query-upload').click()">
+                    <input type="file" id="hw-query-upload" accept="image/*" style="display: none;" onchange="onHwQueryUploadSelect(event)" />
+                    <div id="hw-query-prompt">
+                      <span style="font-size: 28px;">✍️</span>
+                      <p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">Drag & drop query signature here</p>
+                    </div>
+                    <div id="hw-query-preview" style="display: none; align-items: center; justify-content: center; height: 100px; overflow: hidden; background: white; border-radius: 4px; padding: 4px;">
+                      <img id="hw-query-preview-img" src="" style="max-width: 100%; max-height: 100%; object-fit: contain;" />
+                      <button type="button" style="position: absolute; top: 5px; right: 5px; background: #ef4444; border: none; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="clearHwQueryUpload(event)">×</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" id="hw-run-btn" onclick="runHwVerify()" style="width: 100%; margin-top: 10px;">Verify Signature</button>
+              </div>
+
+              <!-- REGISTER WORKSPACE -->
+              <div id="hw-panel-register" style="display: none; flex-direction: column; gap: 15px; width: 100%;">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <label class="form-label" style="font-weight: 600;">User Full Name:</label>
+                  <input type="text" id="hw-register-name" placeholder="Enter user name..." style="width: 100%; background: #1f2937; border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px; color: var(--text-primary); outline: none;" />
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <label class="form-label" style="font-weight: 600;">Reference Signature (Genuine Sample):</label>
+                  <div id="hw-register-box" style="border: 2px dashed var(--glass-border-hover); border-radius: 8px; padding: 20px 10px; text-align: center; background: rgba(255,255,255,0.01); cursor: pointer; position: relative;" onclick="document.getElementById('hw-register-upload').click()">
+                    <input type="file" id="hw-register-upload" accept="image/*" style="display: none;" onchange="onHwRegisterUploadSelect(event)" />
+                    <div id="hw-register-prompt">
+                      <span style="font-size: 28px;">📁</span>
+                      <p style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">Select genuine reference image</p>
+                    </div>
+                    <div id="hw-register-preview" style="display: none; align-items: center; justify-content: center; height: 100px; overflow: hidden; background: white; border-radius: 4px; padding: 4px;">
+                      <img id="hw-register-preview-img" src="" style="max-width: 100%; max-height: 100%; object-fit: contain;" />
+                      <button type="button" style="position: absolute; top: 5px; right: 5px; background: #ef4444; border: none; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="clearHwRegisterUpload(event)">×</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" id="hw-reg-submit-btn" onclick="runHwRegister()" style="width: 100%; margin-top: 10px;">Register Profile</button>
+              </div>
+
+              <!-- LOGS WORKSPACE -->
+              <div id="hw-panel-logs" style="display: none; flex-direction: column; gap: 15px; width: 100%;">
+                <h4 style="font-size: 14px; font-weight: 600;">Verification History Logs</h4>
+                <div id="hw-logs-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto;">
+                  <!-- Dynamic logs list -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Panel: Live Model Diagnostics -->
+            <div class="notes-workspace glass-panel" style="padding: 24px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto;">
+              <h3>Live Model Diagnostics</h3>
+              <div id="hw-diagnostics" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; flex-grow: 1; color: var(--text-secondary);">
+                <div>
+                  <span style="font-size: 48px; opacity: 0.3;">🔒</span>
+                  <p style="font-size: 14px; margin-top: 12px;">Select user, upload query signature and run audit.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  
+  <!-- Core Script File -->
+  <script src="app.js"></script>
+</body>
+</html>
